@@ -1,0 +1,16 @@
+import { motion } from 'framer-motion';
+import { Activity, Camera, Database, Leaf, Satellite, TrendingUp } from 'lucide-react';
+import { Bar, BarChart, CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
+import { kpis, reports, subsetData } from '../data/mock';
+
+export default function Dashboard(){
+ return <div className="space-y-6">
+  <section className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">{kpis.map((k,i)=><motion.div key={k.label} initial={{opacity:0,y:20}} animate={{opacity:1,y:0}} transition={{delay:i*.08}} className="card"><p className="text-sm text-emerald-100/65">{k.label}</p><div className="mt-3 flex items-end justify-between"><h3 className="text-3xl font-black">{k.value}</h3><span className="rounded-full bg-emerald-300/15 px-3 py-1 text-xs text-emerald-200">{k.change}</span></div></motion.div>)}</section>
+  <section className="grid gap-6 xl:grid-cols-3">
+   <div className="card xl:col-span-2"><div className="mb-5 flex items-center gap-3"><TrendingUp className="text-emerald-300"/><h3 className="text-xl font-black">Subset Benchmark Trend</h3></div><div className="h-80"><ResponsiveContainer><BarChart data={subsetData}><CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,.08)"/><XAxis dataKey="subset" stroke="#a7f3d0"/><YAxis stroke="#a7f3d0"/><Tooltip contentStyle={{background:'#052e16',border:'1px solid rgba(110,231,183,.25)',borderRadius:16}}/><Bar dataKey="iou" fill="#34d399" radius={[10,10,0,0]}/><Bar dataKey="f1" fill="#facc15" radius={[10,10,0,0]}/></BarChart></ResponsiveContainer></div></div>
+   <div className="card"><div className="mb-5 flex items-center gap-3"><Satellite className="text-wheat-400"/><h3 className="text-xl font-black">UAV Mission Status</h3></div><div className="space-y-4">{[['Flight coverage','94%'],['Patch size','512×512'],['Active model','LW-U2SNet'],['Mask threshold','0.90']].map(([a,b])=><div className="flex justify-between rounded-2xl bg-field-950/55 p-4"><span className="text-emerald-100/65">{a}</span><b>{b}</b></div>)}</div></div>
+  </section>
+  <section className="grid gap-6 lg:grid-cols-2"><div className="card"><div className="mb-5 flex items-center gap-3"><Activity className="text-emerald-300"/><h3 className="text-xl font-black">Lodging Risk Timeline</h3></div><div className="h-72"><ResponsiveContainer><LineChart data={[{d:'Mon',risk:35},{d:'Tue',risk:42},{d:'Wed',risk:58},{d:'Thu',risk:51},{d:'Fri',risk:72},{d:'Sat',risk:65}]}><CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,.08)"/><XAxis dataKey="d" stroke="#a7f3d0"/><YAxis stroke="#a7f3d0"/><Tooltip contentStyle={{background:'#052e16',border:'1px solid rgba(110,231,183,.25)',borderRadius:16}}/><Line type="monotone" dataKey="risk" stroke="#facc15" strokeWidth={3}/></LineChart></ResponsiveContainer></div></div>
+  <div className="card"><div className="mb-5 flex items-center gap-3"><Database className="text-emerald-300"/><h3 className="text-xl font-black">Recent Segmentation Reports</h3></div><div className="space-y-3">{reports.map(r=><div className="rounded-2xl border border-emerald-200/10 bg-field-950/45 p-4"><div className="flex justify-between"><b>{r.field}</b><span className="text-wheat-400">{r.iou}% IoU</span></div><p className="mt-1 text-sm text-emerald-100/60">{r.id} • {r.subset} • {r.status}</p></div>)}</div></div></section>
+ </div>
+}
