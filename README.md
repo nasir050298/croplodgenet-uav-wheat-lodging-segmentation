@@ -227,3 +227,10 @@ The current version of CropLodgeNet is a portfolio/demo project. In future versi
 This project is for educational, portfolio, and demonstration purposes only. The current version uses demo authentication and a simulated segmentation engine. It should not be used as a production agricultural monitoring system without real model integration, secure authentication, database persistence, validation, audit logging, and deployment hardening.
 
 ---
+
+Author
+Nasir Uddin Khan
+Frontend Developer | React, TypeScript & Full-Stack Web Application Enthusiast
+
+GitHub: nasir050298
+Email: nasiruddin.yzu2018@gmail.com
